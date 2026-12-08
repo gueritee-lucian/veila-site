@@ -15,7 +15,9 @@
   <meta property="og:title" content="VEILA par AURA | Veille à domicile et lien avec les proches">
   <meta property="og:description" content="VEILA est un prototype de veille à domicile pour les personnes qui vivent seules. Découvrez la tablette AURA, le lien avec les proches et le film de présentation.">
   <meta property="og:url" content="https://veila.fr/">
-  <meta property="og:image" content="https://veila.fr/hero.png">
+  <meta property="og:image" content="https://veila.fr/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Une femme échange en vidéo avec une proche sur la tablette">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
@@ -41,7 +43,7 @@
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://veila.fr/hero.png"
+        "url": "https://veila.fr/partage.jpg"
       }
     }
   ]
@@ -75,7 +77,7 @@
         <p class="hero-note">Prototype en développement · Bientôt sur Amazon</p>
       </div>
       <div class="hero-media">
-        <img src="hero.png" alt="Une femme échange en vidéo avec une proche sur la tablette" width="1536" height="864">
+        <picture><source srcset="hero.webp" type="image/webp"><img src="hero.jpg" alt="Une femme échange en vidéo avec une proche sur la tablette" width="1536" height="864" fetchpriority="high"></picture>
         <div class="media-caption"><span class="live-dot"></span> De jour comme de nuit</div>
       </div>
     </section>
@@ -89,7 +91,7 @@
           </div>
           <p>Une présence dans les petits moments. Une attention lorsque quelque chose change.</p>
         </div>
-        <video controls playsinline preload="metadata" poster="affiche.png" aria-label="Film de présentation VEILA, 54 secondes">
+        <video controls playsinline preload="metadata" poster="affiche.jpg" aria-label="Film de présentation VEILA, 54 secondes">
           <source src="film-veila.mp4" type="video/mp4">
           Votre navigateur ne peut pas lire la vidéo. <a href="film-veila.mp4">Télécharger le film</a>.
         </video>
