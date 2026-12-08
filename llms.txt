@@ -1,5 +1,3 @@
-# Fichier de contexte pour les moteurs de réponse
-
 # VEILA
 
 > VEILA est un prototype de veille à domicile pour les personnes qui vivent seules, avec la tablette AURA et le lien avec les proches.
