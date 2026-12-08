@@ -1,0 +1,3 @@
+# Adresse unique : www et http renvoient vers https://veila.fr
+https://www.veila.fr/*  https://veila.fr/:splat  301!
+http://www.veila.fr/*  https://veila.fr/:splat  301!
