@@ -1,0 +1,31 @@
+name: ZIP installable
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer le ZIP et vérifier son intégrité
+        shell: bash
+        run: |
+          set -euo pipefail
+          nom="${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}"
+          fichier="$RUNNER_TEMP/$nom.zip"
+          git archive --format=zip --prefix="$nom/" -o "$fichier" HEAD
+          unzip -tq "$fichier"
+          unzip -p "$fichier" "$nom/install.sh" | bash -n
+          for chemin in INSTALLATION.md .env.exemple; do unzip -p "$fichier" "$nom/$chemin" >/dev/null; done
+          if zipinfo -1 "$fichier" | grep -Eq '(^|/)(\.env|\.env\.local|\.env\.production|id_rsa|id_ed25519|[^/]+\.(pem|p12|pfx|dump|sqlite3?))$'; then
+            echo 'Le ZIP contient un chemin réservé aux données ou aux secrets.'
+            exit 1
+          fi
+      - name: Publier la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nom="${GITHUB_REPOSITORY##*/}-${GITHUB_REF_NAME}"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/$nom.zip" --verify-tag --title "$GITHUB_REF_NAME" --notes "ZIP installable. Ouvrir INSTALLATION.md après extraction."
